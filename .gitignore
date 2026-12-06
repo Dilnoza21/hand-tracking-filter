@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# Editor (personal settings; launch.json is shared)
+.vscode/*
+!.vscode/launch.json
+
+# Runtime output / large files
+recordings/
+models/*.onnx

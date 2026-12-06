@@ -33,6 +33,8 @@ venv\Scripts\activate
 source venv/bin/activate
 
 pip install -r requirements.txt
+# for running tests too:
+pip install -r requirements-dev.txt
 ```
 
 > **Note:** install only `opencv-contrib-python` (it's already in `requirements.txt`). Don't also install `opencv-python`, because the two packages conflict.
@@ -114,15 +116,18 @@ All settings are in [`config.py`](config.py): camera index and resolution, mirro
 ├── portal_app.py            # main app
 ├── config.py                # all settings
 ├── hand_tracking_module.py  # MediaPipe Hands wrapper (handDetector, FPSCounter)
-├── hand_tracking_min.py     # minimal hand tracking example
 ├── gestures.py              # pinch detection (PinchSwitch)
 ├── portal.py                # portal shape + applying filters inside it
 ├── segmentation.py          # optional MediaPipe selfie segmentation
 ├── filters/                 # filter registry and all filters
 │   ├── base.py              # Filter base class, FrameContext, ONNX ModelHook
 │   ├── color.py  fx.py  popular.py  stylize.py  temporal.py  invisibility.py
+├── examples/
+│   └── hand_tracking_min.py # minimal MediaPipe hand tracking example
 ├── tools/bench_filters.py   # measures how long each filter takes (no camera needed)
-└── tests/                   # pytest tests
+├── tests/                   # pytest tests
+├── requirements.txt         # packages needed to run the app
+└── requirements-dev.txt     # adds pytest for running tests
 ```
 
 ## Tests and benchmarks

@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Portal app (webcam)", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/portal_app.py", "console": "integratedTerminal", "cwd": "${workspaceFolder}" },
+    { "name": "Portal app (replay clip)", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/portal_app.py", "args": ["--source", "${input:clip}"],
+      "console": "integratedTerminal", "cwd": "${workspaceFolder}" },
+    { "name": "Hand tracking module demo", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/hand_tracking_module.py", "console": "integratedTerminal", "cwd": "${workspaceFolder}" },
+    { "name": "Bench filters", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/tools/bench_filters.py", "console": "integratedTerminal", "cwd": "${workspaceFolder}" }
+  ],
+  "inputs": [
+    { "id": "clip", "type": "promptString", "description": "Video file", "default": "recordings/clip.mp4" }
+  ]
+}
